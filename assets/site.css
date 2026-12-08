@@ -1,0 +1,69 @@
+:root{--navy:#142D40;--teal:#356B70;--gold:#B29A70;--ivory:#F7F5F0;--ink:#30363D;--muted:#526779;--paper:#F7F5F0;--line:#dedbd4;--reading:70ch;--measure:1120px;--edge:clamp(20px,4vw,40px);--rail:max(var(--edge),calc((100% - var(--measure))/2));--space:clamp(16px,2vw,24px);--section-space:clamp(32px,5vw,60px);--radius:6px}*{box-sizing:border-box}body{margin:0;color:var(--ink);font:17px/1.65 system-ui,sans-serif;background:white}a{color:var(--teal)}a:focus-visible{outline:3px solid #B29A70;outline-offset:4px}header{border-bottom:1px solid var(--line);padding:10px var(--rail);display:flex;justify-content:space-between;align-items:center;gap:4px var(--space);flex-wrap:wrap}header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--navy);font-weight:650}header a:hover,header a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}nav{display:flex;gap:4px var(--space);flex-wrap:wrap}.brand{letter-spacing:.08em;font-size:14px}.hero{background:var(--navy);color:white;padding:clamp(34px,6vw,80px) var(--rail)}.hero p{max-width:720px;color:#d9e5eb}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--teal)}.hero .eyebrow{color:#a6d9d5}h1,h2,h3{line-height:1.18;color:var(--navy)}h1{font-size:clamp(32px,4.5vw,60px);max-width:26ch;margin:12px 0 var(--space);overflow-wrap:anywhere}.hero h1{color:white}h2{font-size:clamp(25px,3vw,36px)}h3{font-size:22px}main>.section,.wrap{width:min(var(--measure),calc(100% - 2 * var(--edge)));margin:auto;padding-block:var(--section-space)}.section>p,.wrap>p,.case-body p{max-width:var(--reading)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--space)}.card{border:1px solid var(--line);padding:var(--space);background:white;border-radius:var(--radius)}.card h3{margin:10px 0}.card a{font-weight:700}.band{background:var(--paper)}.lead{font-size:clamp(18px,2vw,22px);max-width:var(--reading)}.case-layout{display:grid;grid-template-columns:clamp(160px,16vw,205px) minmax(0,1fr);gap:clamp(24px,3vw,40px)}.toc{align-self:start;border-left:2px solid var(--line);padding-left:18px}.toc a{display:block;margin:8px 0;text-decoration-thickness:1px}.case-body section{margin-bottom:clamp(32px,4vw,48px)}.case-body section h2{margin-block:0 14px}.figure{margin:var(--space) 0;background:var(--paper);padding:clamp(12px,2vw,20px);border:1px solid var(--line);border-radius:var(--radius)}.figure svg{width:100%;height:auto;display:block}.figure figcaption{font-size:14px;color:var(--muted);margin-top:12px}.callout{border-left:4px solid var(--teal);padding:16px 24px;background:var(--paper)}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:16px}.comparison>div{border:1px solid var(--line);padding:20px}footer{background:var(--navy);color:#d9e5eb;padding:var(--space) var(--rail);font-size:14px}@media(max-width:720px){.case-layout,.comparison{grid-template-columns:1fr}.toc{border-left:0;border-bottom:1px solid var(--line);padding:0 0 20px}header nav{column-gap:14px}}
+/* Analytical tables and narrow-screen safeguards */
+table{width:100%;border-collapse:collapse;margin:24px 0;font-size:15px;line-height:1.5;table-layout:fixed}th,td{padding:12px 14px;border:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:var(--navy);color:white;font-weight:650}tbody tr:nth-child(even){background:var(--paper)}.case-body,.grid>*{min-width:0}.figure{max-width:100%}input,select{font:inherit;color:var(--ink);border:1px solid var(--muted);border-radius:4px;background:white}input:focus-visible,select:focus-visible{outline:3px solid #B29A70;outline-offset:3px}@media(max-width:720px){table{font-size:14px}th,td{padding:8px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Preserve analytical exhibit legibility on narrow screens. Scroll the exhibit, not the page. */
+@media(max-width:900px){.figure:not(.case-body .figure){overflow-x:auto;overscroll-behavior-x:contain}.figure:not(.case-body .figure) svg{min-width:735px;max-width:none}.figure:not(.case-body .figure):has(svg)::before{content:'Swipe horizontally to explore the full diagram';display:block;font-size:13px;color:var(--muted);margin-bottom:12px}.figure figcaption{position:sticky;left:0;max-width:100%;overflow-wrap:anywhere}}
+
+/* Compact mobile case navigation while retaining all section links. */
+@media(max-width:720px){.case-layout{gap:24px;padding-top:24px}.case-layout .toc{padding-bottom:12px;min-width:0}.case-layout .toc nav{display:flex!important;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:7px 6px 10px;overscroll-behavior-x:contain}.case-layout .toc a{flex:0 0 auto;white-space:nowrap;margin:0;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:var(--radius);font-size:14px;text-decoration:none}.case-layout .toc::before{content:'Case contents · swipe to explore';display:block;font-size:12px;font-weight:650;color:var(--muted);margin-bottom:4px}.case-body>section:first-child>h2{margin-top:0}}
+
+/* High-contrast navigation on the dark hero, verified against screenshot review. */
+.hero a{color:#b8eeea;font-weight:650;text-underline-offset:4px}.hero a:hover{color:#fff}.hero a:focus-visible{outline:2px solid #b8eeea;outline-offset:5px}
+
+/* Keep long-form case navigation available on desktop without changing mobile navigation. */
+@media(min-width:901px){.case-layout .toc{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior-y:contain}.case-body section{scroll-margin-top:24px}}
+
+/* Approved personal brand palette; retain canonical layout and responsive safeguards. */
+body{background:var(--ivory)}header{background:var(--ivory);border-bottom:2px solid var(--gold)}h1,h2,h3{font-family:Georgia,serif}.hero{border-bottom:3px solid var(--gold)}.hero .eyebrow{color:#e1d3b9}.card{border-top:2px solid var(--gold)}.toc{border-color:var(--gold)}footer{border-top:2px solid var(--gold)}footer a{color:#e1d3b9;text-underline-offset:3px}.hero a{color:#d3efed}.figure{background:#fff}.brand{color:var(--navy)}
+
+/* Normalize legacy exhibit presentation attributes to the approved brand palette.
+   Scope to analytical SVGs; preserve geometry, labels, white text and semantic branches. */
+.figure svg [fill="#142c43"]{fill:var(--navy)}
+.figure svg [fill="#286b68"]{fill:var(--teal)}
+.figure svg [fill="#52778d"]{fill:var(--muted)}
+.figure svg [stroke="#52778d"]{stroke:var(--muted)}
+.figure svg [fill="#e0e9ef"],.figure svg [fill="#e1ebf0"]{fill:#e5e9e8}
+.figure svg [fill="#536779"]{fill:var(--muted)}
+.figure svg [data-attribution="e2a"]{fill:var(--muted);font-family:system-ui,sans-serif}
+
+/* Remaining legacy light fill identified in the complete candidate census. */
+.figure svg [fill="#e0e8ed"]{fill:#e5e9e8}
+
+/* Size case diagrams by artboard. A narrower diagram needs less horizontal travel. */
+.case-body .figure:has(svg){overflow-x:auto;overscroll-behavior-x:contain}
+.case-body .figure svg{min-width:720px}
+.case-body .figure svg:is([viewBox^="0 0 480 "],[viewBox^="0 0 464 "]){min-width:640px}
+.case-body .figure[tabindex="0"]::before{content:'Scroll horizontally to explore the full diagram';display:block;font-size:13px;color:var(--muted);margin-bottom:12px}
+.case-body .figure figcaption{position:sticky;left:0;max-width:100%;overflow-wrap:anywhere}
+
+/* Dense comparison tables keep usable columns in a named, keyboard-scrollable region. */
+.table-scroll{overflow-x:auto;overscroll-behavior-x:contain}
+.table-scroll:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.table-scroll a:focus-visible{outline-offset:1px}
+@media(max-width:640px){
+.table-scroll table{min-width:36rem;margin-top:8px}
+.table-scroll::before{content:'Scroll horizontally to see all columns';position:sticky;left:0;display:block;color:var(--muted);font-size:13px}
+}
+
+/* Accessible focus indicator: gold remains decorative; teal provides contrast on light surfaces. */
+a:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--teal)}
+.hero a:focus-visible,footer a:focus-visible{outline-color:#d3efed}
+
+/* Tablet reading width: use the existing compact contents navigation through 900px. */
+@media(min-width:721px) and (max-width:900px){.case-layout{grid-template-columns:minmax(0,1fr);gap:24px}.case-layout .toc{border-left:0;border-bottom:1px solid var(--line);padding:0 0 12px;min-width:0}.case-layout .toc nav{display:flex!important;flex-wrap:wrap;gap:8px}.case-layout .toc a{margin:0;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:var(--radius);font-size:14px;text-decoration:none}.case-body>section:first-child>h2{margin-top:0}}
+/* Keep the scroll affordance visible while moving through a wide exhibit. */
+.figure:has(svg)::before{position:sticky;left:0;max-width:100%;overflow-wrap:anywhere}
+.figure:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* Reader feedback: links on dark table headers must use the dark-surface palette. */
+th a,th a:visited{color:#d3efed;text-decoration:underline;text-underline-offset:3px}th a:hover{color:#fff}th a:focus-visible{outline-color:#d3efed}main a{text-underline-offset:3px}.hero a:visited{color:#d3efed}footer a:visited{color:#e1d3b9}.professional-principle{font-family:Georgia,serif;font-size:clamp(24px,3vw,32px);line-height:1.35;color:var(--navy);border-left:4px solid var(--teal);padding-left:20px;margin:24px 0}
+
+/* About: restrained personal-brand treatment */
+.personal-journey{margin-top:40px;padding:clamp(20px,4vw,40px);background:#253326;color:#f5f2e9;border-radius:8px}.personal-journey h2{color:#f5f2e9}.personal-journey img{display:block;width:100%;height:auto;border-radius:4px;margin:16px 0}.personal-journey p{max-width:65ch}
+
+.return-navigation{width:min(var(--measure),calc(100% - 2 * var(--edge)));margin:auto;padding-block:4px}
+.return-navigation a{display:inline-flex;align-items:center;min-height:44px}
+a:hover{text-decoration-thickness:2px}
+.case-layout .toc a:focus-visible{outline-offset:2px}
+.section>p a{overflow-wrap:anywhere}
